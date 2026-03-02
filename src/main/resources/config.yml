@@ -1,0 +1,76 @@
+# ============================================
+#        WelcomeReward Configuration
+#  Reward the first players who welcome newcomers!
+# ============================================
+
+settings:
+  # Maximum welcome chat characters (including symbols)
+  # Support up to 32 characters
+  max-characters: 32
+
+  # Number of fastest players who can get rewards
+  # Only the first 4 people, the rest get "too late" message
+  max-winners: 4
+
+  # Welcome session duration in seconds
+  # After this time expires, the session is closed
+  session-duration: 60
+
+  # Enable/disable broadcast messages
+  # Set to false to disable all broadcast announcements
+  enable-broadcasts: true
+
+  # =============================================
+  # DYNAMIC REGEX to detect welcome messages
+  # =============================================
+  # Case-insensitive ((?i))
+  # Supports various greeting variations
+  #
+  # Examples that match:
+  #   "welcome"       -> matches
+  #   "Welcome!"      -> matches
+  #   "WELCOME!!!"    -> matches
+  #   "selamat datang"-> matches
+  #   "met gabung"    -> matches
+  #   "met join"      -> matches
+  #   "halo"          -> matches
+  #   "hi"            -> matches
+  #   "hai semua"     -> matches
+  #   "yo welcome"    -> matches
+  #
+  # You can customize this regex according to your server needs!
+  # Use | (pipe) to add word variations
+  welcome-regex: "^(?i)(welcome|selamat datang|met gabung|met join|wilujeng|halo|hi|hai|yo welcome|wb|hallo).*"
+
+# ============================================
+# MESSAGES
+# ============================================
+# Available placeholders:
+#   %player%   - Greeter's name
+#   %newcomer% - Newcomer's name
+#   %pos%      - Position order (1, 2, 3, 4)
+#   %max%      - Maximum winners
+messages:
+  # Message when receiving reward
+  reward-received: "&a✓ Thanks for welcoming! You are the &e%pos% &ato welcome &f%newcomer%&a."
+
+  # Message when too late (more than max-winners)
+  too-late: "&c✗ Too bad, %max% people already welcomed %newcomer% before you!"
+
+  # Broadcast when a new player joins
+  # Only shown if enable-broadcasts is true
+  newcomer-join: "&e&l✦ &6New player &f%player% &6has joined! &eWelcome them! &7(%max% fastest get rewards)"
+
+  # Broadcast when someone welcomes
+  # Only shown if enable-broadcasts is true
+  welcome-broadcast: "&a✓ &f%player% &awelcomed &f%newcomer% &a(#%pos%/%max%)"
+
+# ============================================
+# REWARDS
+# ============================================
+# Commands executed by console when a player gets reward
+# Placeholders: %player%, %newcomer%, %pos%
+rewards:
+  commands:
+    - "give %player% diamond 1"
+    - "eco give %player% 100"

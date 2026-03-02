@@ -1,0 +1,21 @@
+name: WelcomeReward
+version: ${project.version}
+main: com.harukiyu.WelcomeReward
+api-version: "1.20"
+description: Reward the first players who welcome newcomers!
+author: harukiyu
+
+commands:
+  welcomereward:
+    description: WelcomeReward admin command
+    usage: /welcomereward [reload|status]
+    aliases: [wr]
+    permission: welcomereward.admin
+
+permissions:
+  welcomereward.admin:
+    description: Access to all WelcomeReward commands
+    default: op
+  welcomereward.reload:
+    description: Reload configuration
+    default: op
