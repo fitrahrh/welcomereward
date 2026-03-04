@@ -1,4 +1,9 @@
 # WelcomeReward
+![Minecraft](https://img.shields.io/badge/Minecraft-1.20.x-green?style=for-the-badge&logo=minecraft)
+![Paper](https://img.shields.io/badge/Server-Paper-blue?style=for-the-badge)
+![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.0--SNAPSHOT-brightgreen?style=for-the-badge)
 
 A Minecraft Paper plugin that rewards players who welcome newcomers to the server.
 
